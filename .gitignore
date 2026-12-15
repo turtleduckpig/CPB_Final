@@ -1,0 +1,22 @@
+# Source photos (158 MB)
+Raw_CPB/
+
+# Cleaned page images (86 MB); manifest.csv stays tracked
+Clean_CPB/*.jpg
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json
