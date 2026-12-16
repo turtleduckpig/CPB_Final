@@ -200,7 +200,9 @@ body.field { background:linear-gradient(#dfe3d6 0%, #ebe3cc 30%, #d9c9a3 100%) f
 .kept .lid { animation:none; clip-path:inset(30% 0 30% 0); }
 .kept .white { fill:#d6d0c2; } .kept .iris { fill:#8b877e; }
 .chosen { filter:drop-shadow(0 0 7px #e9b44c); }
-.shut .lid { animation:none; clip-path:inset(46% 0 46% 0); }
+.shut .lid { animation:none; visibility:hidden; } /* removing .shut restarts the opening */
+.closed { display:none; fill:none; stroke:#3b3326; stroke-width:1.6; stroke-linecap:round; }
+.shut .closed { display:inline; } /* a lowered lid with lashes, not a sliver of the open eye */
 .watcher.pinned { position:fixed; } /* kept, or chose to stay: it comes with you */
 .mound { position:absolute; width:64px; height:46px; transform:translate(-50%,-50%); z-index:4; color:#7a6440;
   animation:sink 3s ease-out forwards; transition:opacity 1.5s; }
@@ -362,7 +364,7 @@ const DECOR = {
   ground: '<path class="decor" d="M-8 33 Q23 21 54 33"/><circle class="dot" cx="6" cy="31" r="1.4"/><circle class="dot" cx="23" cy="35" r="1.4"/><circle class="dot" cx="40" cy="31" r="1.4"/>',
 };
 function eyeSVG(kind) {
-  return `<svg viewBox="-12 -14 70 50" aria-hidden="true">${DECOR[kind]}<g class="lid">
+  return `<svg viewBox="-12 -14 70 50" aria-hidden="true">${DECOR[kind]}<path class="closed" d="M2 12 Q23 26 44 12 M13 17.5 l-2 4 M23 19 v4.5 M33 17.5 l2 4"/><g class="lid">
     <path class="white" d="M2 12 Q23 -6 44 12 Q23 30 2 12Z"/>
     <g class="look"><circle class="iris" cx="23" cy="12" r="6.5"/><circle class="pupil" cx="23" cy="12" r="3"/></g></g></svg>`;
 }
