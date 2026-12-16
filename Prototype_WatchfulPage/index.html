@@ -13,7 +13,7 @@
     3 returning        a record of what passed between you
 
   The path crosses the five subtopics of my handwritten index (p. 1), under the overarching theme
-  "humans' place in the world / 'nature'". Each stretch has its own path and its own watchers (see ZONES):
+  "humans' place in the world / 'nature'" (titled "Our Place" on the page). Each stretch has its own path and its own watchers (see ZONES):
     human exceptionalism / dominion   a straight, ruled road; few come, and their eyes stay shut ("nature-illiterate", pp. 41–43);
                                       the last two notes (the "dominion downgrade", pp. 52–53) start to bend the road
     immortality vehicles              a switchback climb ("reaching for heaven", p. 46); whatever leaves returns to the ground
@@ -32,6 +32,14 @@
     low trust brings weather; very low and nothing comes ............. Koyukon: "dangerous reaction from environment", thunderstorms p. 23
     when one leaves, the others look at where it was .................. Indra's net p. 32
     many watchers at once: they grow larger and the notes dim ........ "aweful" (loose sheet b)
+    at "land has use value" the path breaks off: to cross, you cut down the tree beside it, bees' nest and all (p. 14)
+    once you give words to the fire, a sheep walks with you
+    the walker is a person, then a worm (p. 46), then gone from religions on, and human again at the end of the path
+    every page number opens that page of the CPB, with nothing highlighted
+    the watchers belong to places along the path, away from the words: you walk past them and leave them behind;
+      only the ones you keep, and the one that chooses to stay, come with you
+    the shut eyes on the road of dominion open when the tree falls
+    at the end of the path the eyes close one by one, and your pointer is your own again
 
   The "debug" button bottom-left (or the h key) opens a panel with trust, weather and counts.
   shortcut: mouse only; touch screens have no hover, so nothing can be pointed at there.
@@ -108,7 +116,38 @@ body.field { background:linear-gradient(#dfe3d6 0%, #ebe3cc 30%, #d9c9a3 100%) f
 #walker.moving .worm { animation:crawl .5s ease-in-out infinite; }
 @keyframes stride { from { rotate:-22deg; } to { rotate:22deg; } }
 @keyframes crawl { 50% { transform:scaleX(.78); } }
-@media (prefers-reduced-motion:reduce) { #walker * { animation:none !important; } }
+/* the sheep: it walks a step behind you once you have given words to the fire */
+#sheep { position:absolute; left:0; top:0; z-index:3; pointer-events:none; opacity:0; transition:transform .9s ease-out, opacity 1.6s; }
+#sheep.joined { opacity:1; }
+#sheep svg { position:absolute; left:-16px; top:-22px; width:32px; height:22px; overflow:visible; filter:drop-shadow(0 0 1.5px var(--paper)); stroke-linecap:round; }
+#sheep.left svg { scale:-1 1; }
+#sheep .wool { fill:#f8f4ea; stroke:#6a6152; stroke-width:1.2; }
+#sheep .legs { fill:none; stroke:#3d3a34; stroke-width:2; }
+#sheep .face { fill:#3d3a34; }
+#sheep.moving svg { animation:bob .45s ease-in-out infinite alternate; }
+@keyframes bob { to { translate:0 -2px; } }
+
+/* the tree beside the broken path (land has use value, p. 14): chop it down to cross */
+.land.gated { overflow:clip; } /* nothing past the break can be reached */
+.trail .chasm { fill:#3b3226; stroke:#6b5a2e; stroke-width:1.5; stroke-linejoin:round; }
+#tree { position:absolute; z-index:2; width:64px; height:112px; padding:0; background:none; border:0; cursor:pointer;
+  transform-origin:50% 100%; transition:transform 1.6s cubic-bezier(.55,0,.9,.5); }
+#tree svg { width:100%; height:100%; display:block; overflow:visible; }
+#tree .trunk { fill:none; stroke:#5a4630; stroke-width:7; stroke-linecap:round; }
+#tree .branch { stroke-width:3.5; }
+#tree .leaves { fill:#6f7f4a; }
+#tree .leaves.dark { fill:#5b6b3a; }
+#tree .nest { fill:#c9a25a; stroke:#7a5a2a; stroke-width:1.2; transition:fill 2s; }
+#tree .comb { fill:none; stroke:#7a5a2a; stroke-width:1; }
+#tree .bee { fill:#3d2a10; transform-box:fill-box; animation:buzz 1.1s ease-in-out infinite alternate; transition:translate 2.5s ease-out, opacity 2.5s; }
+#tree.shake { animation:shake .35s; }
+#tree.felled { cursor:default; }
+#tree.felled .bee { animation:none; opacity:0; translate:var(--dx) var(--dy); }
+#tree.felled .nest { fill:#8a6e3e; }
+#tree:focus-visible { outline:2px solid var(--umber); outline-offset:4px; border-radius:8px; }
+@keyframes shake { 25% { rotate:-4deg; } 75% { rotate:3deg; } }
+@keyframes buzz { from { transform:translate(-2px, 1px); } to { transform:translate(2px, -1.5px); } }
+@media (prefers-reduced-motion:reduce) { #walker *, #sheep svg, #tree * { animation:none !important; } }
 .zonehead h3 { margin:0; font-weight:normal; font-size:19px; }
 .zonehead p { margin:.35em 0 0; font-size:13px; color:var(--muted); }
 .stop { fill:#efe6cf; stroke:#a89878; stroke-width:1.5; transition:fill .8s, stroke .8s; }
@@ -118,6 +157,8 @@ body.field { background:linear-gradient(#dfe3d6 0%, #ebe3cc 30%, #d9c9a3 100%) f
 .story.l { text-align:right; }
 .story.l.mine { border-left:0; padding-left:0; border-right:2px solid #b9a673; padding-right:14px; }
 .story[data-i] { cursor:pointer; }
+.pg { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline dotted; text-underline-offset:3px; }
+.pg:hover, .pg:focus-visible { color:var(--source); outline:none; }
 .story[data-i]:hover, .story[data-i]:focus-visible { color:var(--source); outline:none; }
 #home { position:absolute; transform:translateX(-50%); opacity:0; pointer-events:none; transition:opacity 1.2s; }
 
@@ -141,7 +182,7 @@ body.field { background:linear-gradient(#dfe3d6 0%, #ebe3cc 30%, #d9c9a3 100%) f
 #home.reached { opacity:1; pointer-events:auto; }
 
 /* the watchers */
-.watcher { position:fixed; width:64px; height:46px; transform:translate(-50%,-50%); z-index:5; color:#8a7752;
+.watcher { position:absolute; width:64px; height:46px; transform:translate(-50%,-50%); z-index:5; color:#8a7752;
   transition:opacity 1.2s, width .8s, height .8s; }
 .watcher svg { width:100%; height:100%; display:block; overflow:visible; }
 .decor { fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; opacity:.85; }
@@ -160,7 +201,8 @@ body.field { background:linear-gradient(#dfe3d6 0%, #ebe3cc 30%, #d9c9a3 100%) f
 .kept .white { fill:#d6d0c2; } .kept .iris { fill:#8b877e; }
 .chosen { filter:drop-shadow(0 0 7px #e9b44c); }
 .shut .lid { animation:none; clip-path:inset(46% 0 46% 0); }
-.mound { position:fixed; width:64px; height:46px; transform:translate(-50%,-50%); z-index:4; color:#7a6440;
+.watcher.pinned { position:fixed; } /* kept, or chose to stay: it comes with you */
+.mound { position:absolute; width:64px; height:46px; transform:translate(-50%,-50%); z-index:4; color:#7a6440;
   animation:sink 3s ease-out forwards; transition:opacity 1.5s; }
 .mound svg { width:100%; height:100%; overflow:visible; }
 .mound.gone { opacity:0; }
@@ -249,7 +291,7 @@ const NOTES = [
   // human exceptionalism / dominion
   { zone: 'dominion', ref: 'p. 10', src: 'CPB-10.jpg', box: [6.0,35.5,88.0,14.5], text: 'Human exceptionalism insists we’re like God. It unfolds into marginalizing others — male, white, and Western exceptionalism — and into chosenness.' },
   { zone: 'dominion', ref: 'p. 12', src: 'CPB-12.jpg', box: [4.0,19.5,88.0,11.5], text: '“We can science our way out of anything.” The biblically inspired idea of dominion → conquest → capitalism.' },
-  { zone: 'dominion', ref: 'p. 14', src: 'CPB-14.jpg', box: [4.0,73.5,90.0,8.5], text: 'Developers’ view: land has use value — unexploited, waiting to be discovered and tamed.' },
+  { zone: 'dominion', ref: 'p. 14', gate: true, src: 'CPB-14.jpg', box: [4.0,73.5,90.0,8.5], text: 'Developers’ view: land has use value — unexploited, waiting to be discovered and tamed.' },
   { zone: 'dominion', ref: 'pp. 41–43', src: 'CPB-41.jpg', box: [0.0,86.0,100.0,14.0], text: 'Locke: a natural human right to private property — to work land and make it fruitful is to lay claim to it. Native Americans “failed” to use land as a resource and so forfeited their claim.' },
   { zone: 'dominion', ref: 'pp. 41–43', src: 'CPB-41.jpg', box: [0.0,29.5,100.0,12.0], text: 'This broad narrative arc, from dominion onward, leads to seeing the rest of creation as a stockpile of expendable resources.' },
   { zone: 'dominion', ref: 'pp. 41–43', src: 'CPB-42.jpg', box: [5.0,31.5,90.0,7.0], text: 'Europeans became “nature-illiterate.” Enlightenment inside, violence outside.' },
@@ -309,7 +351,7 @@ const BASE_DELAY = 4000; // ms between arrivals at full trust
 const KINDS = { animal: 3, hill: 2, river: 2, ground: 2 };
 const S = { t0: Date.now(), watchers: [], trust: 1, mx: -999, my: -999, lastStir: Date.now(), nextAt: 0,
   chosenNext: false, chosenStays: false, holding: null,
-  n: { seen: 0, pointed: 0, kept: 0, released: 0, taken: 0, offered: 0, came: 0, buried: 0, stayed: 0 } };
+  n: { felled: 0, seen: 0, pointed: 0, kept: 0, released: 0, taken: 0, offered: 0, came: 0, buried: 0, stayed: 0 } };
 const zoneNow = () => ZONES.find(z => z.key === J.zone) || ZONES[0];
 
 // ---------- watchers ----------
@@ -350,6 +392,12 @@ addEventListener('mouseup', () => {
   if (!w.kept && !w.gone) tag(w); // let go before it was kept: catch-and-release
 });
 
+function inLand(el, c) { // place el at viewport point c, in the land, so it scrolls with the path
+  const r = J.trail.land.getBoundingClientRect();
+  el.style.left = (c.x - r.left) + 'px'; el.style.top = (c.y - r.top) + 'px';
+  J.trail.land.appendChild(el);
+}
+function pin(w) { const c = center(w.el); w.el.classList.add('pinned'); w.el.style.left = c.x + 'px'; w.el.style.top = c.y + 'px'; }
 function center(el) { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
 function drop(w) { w.gone = true; S.watchers = S.watchers.filter(o => o !== w); }
 function close(w) { w.el.classList.add('gone'); setTimeout(() => w.el.remove(), 1300); }
@@ -367,9 +415,8 @@ function leave(w, why) {
 function bury(w) {
   const c = center(w.el), m = document.createElement('div');
   m.className = 'mound';
-  m.style.left = c.x + 'px'; m.style.top = c.y + 'px';
   m.innerHTML = `<svg viewBox="-12 -14 70 50" aria-hidden="true">${DECOR.ground}</svg>`;
-  document.body.appendChild(m);
+  inLand(m, c);
   S.n.buried++;
   setTimeout(() => m.classList.add('gone'), 20000);
   setTimeout(() => m.remove(), 21600);
@@ -383,7 +430,7 @@ function tag(w) {
 function keep(w) {
   if (w.gone) return;
   w.kept = true; reflect(w); drop(w);
-  w.el.classList.add('kept');
+  w.el.classList.add('kept'); pin(w);
   S.n.kept++; S.trust *= 0.5;
   const c = center(w.el); // the ones close enough to see it happen leave
   for (const o of [...S.watchers]) { const p = center(o.el); if (Math.hypot(p.x - c.x, p.y - c.y) < 260) leave(o, 'saw'); }
@@ -413,26 +460,36 @@ function pickKind(weights) {
   return 'animal';
 }
 function spawn(chosen) {
+  const words = [...J.trail.land.querySelectorAll('.story, .zonehead, .theme, #tree')].map(e => e.getBoundingClientRect());
+  const clear = q => !words.some(r => q.x > r.left - 36 && q.x < r.right + 36 && q.y > r.top - 26 && q.y < r.bottom + 26); // keep off the words
   let p = null;
-  if (chosen) { const a = Math.random() * Math.PI * 2; p = { x: S.mx + Math.cos(a) * 75, y: S.my + Math.sin(a) * 55 }; }
-  else for (let i = 0; i < 12; i++) {
-    const q = { x: 40 + Math.random() * (innerWidth - 80), y: 60 + Math.random() * (innerHeight - 170) };
-    if (Math.hypot(q.x - S.mx, q.y - S.my) > 140) { p = q; break; }
+  for (let i = 0; i < 30 && !p; i++) {
+    let q;
+    if (chosen) { const a = Math.random() * Math.PI * 2; q = { x: S.mx + Math.cos(a) * 75, y: S.my + Math.sin(a) * 55 }; }
+    else {
+      q = { x: 40 + Math.random() * (innerWidth - 80), y: 60 + Math.random() * (innerHeight - 170) };
+      if (Math.hypot(q.x - S.mx, q.y - S.my) <= 140) continue;
+    }
+    if (clear(q)) p = q;
   }
+  if (!p && chosen) p = { x: S.mx + 75, y: S.my }; // one that chooses you comes even if it has to stand on the words
   if (!p) return null;
   const kind = pickKind(zoneNow().kinds || KINDS), el = document.createElement('div');
   el.className = 'watcher';
-  el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
   el.innerHTML = eyeSVG(kind);
-  document.body.appendChild(el);
+  inLand(el, p);
   const w = makeWatcher(el, kind);
-  if (J.zone === 'dominion' && !chosen) { w.shut = true; el.classList.add('shut'); } // nature-illiterate: the land won't look at you yet
+  if (J.zone === 'dominion' && !chosen && !J.trail.gate?.open) { w.shut = true; el.classList.add('shut'); } // nature-illiterate: the land won't look at you yet
   return w;
 }
 
 function arrivals() {
   const now = Date.now();
-  if (document.hidden || J.phase !== 2) return;
+  if (document.hidden || J.phase !== 2 || !J.trail || J.ended) return;
+  for (const w of [...S.watchers]) { // left behind: once well out of sight, it stays with its place and stops watching you
+    const y = center(w.el).y;
+    if (!w.el.classList.contains('pinned') && (y < -innerHeight / 2 || y > innerHeight * 1.5)) { drop(w); w.el.remove(); }
+  }
   if (S.watchers.length + document.querySelectorAll('.watcher.kept').length >= CAP || now < S.nextAt) return; // kept eyes stay on screen, so they count
   if (S.trust < 0.2 && !S.chosenNext) { S.nextAt = now + 2000; return; } // the land goes quiet
   const chosen = S.chosenNext;
@@ -441,7 +498,7 @@ function arrivals() {
     S.chosenNext = false; S.n.came++;
     w.el.classList.add('chosen');
     if (S.chosenStays) { // given in the stretch of hope: it stays with you to the end
-      S.chosenStays = false; S.n.stayed++; w.chosenUntil = Infinity;
+      S.chosenStays = false; S.n.stayed++; w.chosenUntil = Infinity; pin(w);
     } else {
       w.chosenUntil = now + 9000;
       setTimeout(() => w.el.classList.remove('chosen'), 9000);
@@ -484,6 +541,7 @@ function offer() {
   sel.removeAllRanges();
   burn(text);
   S.trust = Math.min(1.5, S.trust + 0.25); S.n.offered++;
+  document.getElementById('sheep')?.classList.add('joined');
   S.chosenNext = true; S.chosenStays = J.zone === 'hope'; S.nextAt = Date.now() + 1500;
   const f = document.getElementById('fire'); f.classList.remove('flare'); void f.offsetWidth; f.classList.add('flare');
 }
@@ -543,9 +601,21 @@ const J = {
           <path class="limb a" d="M10 20 L6 33"/><path class="limb b" d="M10 20 L14 33"/></svg>
         <svg class="worm" viewBox="0 0 36 12"><path d="M3 8 Q8 2 13 8 T23 8 T32 7"/><circle class="eye" cx="31.5" cy="6.2" r="1"/></svg>
       </div>
-      <h2 class="theme">humans’ place in the world / “nature”</h2>
-      ${ZONES.map(z => `<div class="zonehead" data-zone="${z.key}"><h3>${z.label}</h3><p>pages ${z.pages}</p></div>`).join('')}
-      ${notes.map(n => `<p class="story ${n.mine ? 'mine' : ''}" data-zone="${n.zone}"${n.bend ? ' data-bend' : ''}${n.src ? ` data-i="${NOTES.indexOf(n)}" tabindex="0" title="See it on the handwritten page"` : ''}>${n.text} <span class="ref">(${n.ref})</span></p>`).join('')}
+      <div id="sheep" aria-hidden="true"><svg viewBox="0 0 32 22">
+        <path class="legs" d="M9 15 V21 M13 15 V21 M19 15 V21 M23 15 V21"/>
+        <path class="wool" d="M5 11 C2 8 5 4 9 5 C10 2 15 2 16 4 C18 2 23 3 23 6 C27 6 27 11 24 12 C25 16 20 17 18 15 C16 17 11 17 10 15 C6 17 3 14 5 11Z"/>
+        <ellipse class="face" cx="26.5" cy="8" rx="3" ry="4.2" transform="rotate(25 26.5 8)"/></svg></div>
+      <button id="tree" aria-label="A tree beside the broken path, with a bees’ nest in it. Chop it down to cross." title="Chop it down to cross">
+        <svg viewBox="0 0 64 112" aria-hidden="true">
+          <path class="trunk" d="M32 110 V36"/><path class="trunk branch" d="M32 62 L48 52"/>
+          <circle class="leaves dark" cx="18" cy="36" r="12"/><circle class="leaves dark" cx="46" cy="36" r="12"/>
+          <circle class="leaves" cx="32" cy="26" r="18"/><circle class="leaves" cx="32" cy="10" r="10"/>
+          <path class="nest" d="M48 52 C42 56 41 66 48 70 C55 66 54 56 48 52Z"/><path class="comb" d="M43.5 59 H52.5 M43 63 H53 M44.5 67 H51.5"/>
+          <circle class="bee" cx="40" cy="58" r="1.4" style="--dx:-30px;--dy:-24px"/><circle class="bee" cx="56" cy="61" r="1.4" style="--dx:34px;--dy:-10px"/>
+          <circle class="bee" cx="51" cy="74" r="1.4" style="--dx:18px;--dy:30px"/></svg></button>
+      <h2 class="theme">Our Place</h2>
+      ${ZONES.map(z => `<div class="zonehead" data-zone="${z.key}"><h3>${z.label}</h3><p>pages ${pageLinks(z.pages)}</p></div>`).join('')}
+      ${notes.map(n => `<p class="story ${n.mine ? 'mine' : ''}" data-zone="${n.zone}"${n.bend ? ' data-bend' : ''}${n.gate ? ' data-gate' : ''}${n.src ? ` data-i="${NOTES.indexOf(n)}" tabindex="0" title="See it on the handwritten page"` : ''}>${n.text} <span class="ref">(${pageLinks(n.ref)})</span></p>`).join('')}
       <button id="home" class="again">Return home →</button></div>`, () => this.layPath());
   },
   layPath() {
@@ -558,7 +628,7 @@ const J = {
     let prev = { x: mid, y: 70 + theme.offsetHeight + 40 }, prevY = prev.y;
     const bottom = { l: prev.y, r: prev.y }; // lowest text so far on each side of the path
     const zones = [], heads = [], stops = [];
-    let side = 0;
+    let side = 0, gate = null;
 
     for (const z of ZONES) {
       const head = land.querySelector(`.zonehead[data-zone="${z.key}"]`);
@@ -580,21 +650,38 @@ const J = {
         p.style.left = (left ? x - 28 - textW : x + 28) + 'px';
         p.dataset.y = y;
         if (left) bottom.l = y - 13 + p.offsetHeight; else bottom.r = y - 13 + p.offsetHeight;
+        if (gate && gate.m == null) { // the path breaks off halfway across the ruled road to the next note
+          // shortcut: assumes the gate note is followed by a 'ruled' segment; move the break if the gate moves.
+          gate.m = (prev.y + y) / 2; gate.dir = Math.sign(x - prev.x);
+          gate.prefix = d + ` L${prev.x} ${gate.m} L${mid - gate.dir * 30} ${gate.m}`; // the path up to the edge of the break
+        }
         d += seg(prev, { x, y }, p.hasAttribute('data-bend') ? 'winding' : z.shape);
         stops.push({ x, y });
+        if (p.hasAttribute('data-gate')) gate = { zone: zones.length, chops: 0, open: false };
         prev = { x, y }; prevY = y;
       }
       zones.push({ key: z.key, d });
     }
     const endY = Math.max(bottom.l, bottom.r) + 120;
     zones[zones.length - 1].d += seg(prev, { x: mid, y: endY }, 'winding');
-    land.style.height = (endY + Math.max(260, innerHeight * 0.7)) + 'px'; // enough room to walk to the very end
+    const fullH = endY + Math.max(260, innerHeight * 0.7); // enough room to walk to the very end
+    land.style.height = fullH + 'px';
 
     const svg = land.querySelector('.trail');
     svg.setAttribute('width', W); svg.setAttribute('height', endY + 20);
     svg.innerHTML = zones.map(z => `<path class="ahead" d="${z.d}"/>`).join('') +
       zones.map(z => `<path class="walked z-${z.key}" d="${z.d}"/>`).join('') +
-      stops.map(p => `<circle class="stop" cx="${p.x}" cy="${p.y}" r="5"/>`).join('');
+      stops.map(p => `<circle class="stop" cx="${p.x}" cy="${p.y}" r="5"/>`).join('') +
+      (gate ? `<path class="chasm" transform="translate(${mid} ${gate.m})" d="M-24 -30 L-16 -10 L-26 8 L-18 30 L20 30 L27 9 L16 -8 L24 -30Z"/>` : '');
+    const tree = land.querySelector('#tree');
+    if (gate) {
+      const tmp = svg.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'path'));
+      tmp.setAttribute('d', gate.prefix); gate.len = tmp.getTotalLength(); tmp.remove();
+      const bx = mid - gate.dir * 42, by = gate.m - 10; // the tree stands at the side, on your side of the break
+      tree.style.left = (bx - 32) + 'px'; tree.style.top = (by - 112) + 'px';
+      tree.onclick = () => this.chop();
+      land.style.height = (gate.m + innerHeight * 0.4 + 20) + 'px'; land.classList.add('gated'); // a little room past the break, so you reach its edge
+    } else tree.remove();
     const walkedEls = svg.querySelectorAll('.walked');
     for (const [i, z] of zones.entries()) {
       const el = walkedEls[i], L = el.getTotalLength(), samples = [];
@@ -603,7 +690,7 @@ const J = {
       samples.push([L, el.getPointAtLength(L).y]);
       Object.assign(z, { el, L, samples });
     }
-    this.trail = { land, zones, heads, endY };
+    this.trail = { land, zones, heads, endY, gate, fullH };
     this.walkerAt = null;
 
     const home = land.querySelector('#home');
@@ -616,10 +703,14 @@ const J = {
     const t = this.trail, top = t.land.getBoundingClientRect().top;
     // you have walked as far as 60% down the window; walking back up doesn't un-walk it
     this.farthest = Math.max(this.farthest, innerHeight * 0.6 - top);
+    const g = t.gate && !t.gate.open ? t.gate : null; // the break in the path: you walk no further until the tree is down
+    if (g) this.farthest = Math.min(this.farthest, g.m);
+    if (g && this.farthest >= g.m && !g.told) { g.told = true; toast('The path breaks off here. A tree stands at the side.'); }
     let tip = null;
-    for (const z of t.zones) { // every stretch's path only ever heads down the page, so its samples are in order
+    for (const [i, z] of t.zones.entries()) { // every stretch's path only ever heads down the page, so its samples are in order
       let len = 0;
       for (const [s, y] of z.samples) { if (y <= this.farthest) len = s; else break; }
+      if (g && i === g.zone) len = Math.min(len, g.len);
       z.el.style.strokeDashoffset = z.L - len;
       if (len > 0 || !tip) tip = z.el.getPointAtLength(len);
     }
@@ -628,24 +719,40 @@ const J = {
     for (const c of t.land.querySelectorAll('.stop')) c.classList.toggle('reached', +c.getAttribute('cy') <= this.farthest);
     for (const h of t.heads) h.el.classList.toggle('reached', h.y <= this.farthest);
     t.land.querySelector('#home').classList.toggle('reached', this.farthest >= t.endY);
+    if (this.farthest >= t.endY && !this.ended) this.end();
     // which stretch you are standing in now (this one can go back up)
     const here = innerHeight * 0.6 - top;
     let zone = ZONES[0].key;
     for (const h of t.heads) if (h.y <= here) zone = h.key;
     if (zone !== this.zone) this.enter(zone);
   },
-  moveWalker(p) { // stands at the tip of the walked path
-    const w = this.trail.land.querySelector('#walker'), last = this.walkerAt;
+  moveWalker(p) { // stands at the tip of the walked path; the sheep, once it has joined, a step behind
+    const land = this.trail.land, w = land.querySelector('#walker'), sh = land.querySelector('#sheep'), last = this.walkerAt;
     if (last && Math.hypot(p.x - last.x, p.y - last.y) < 0.5) return;
-    if (last && Math.abs(p.x - last.x) > 0.5) w.classList.toggle('left', p.x < last.x);
-    if (!last) { w.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => w.style.transition = '')); } // first placement: no glide in from the corner
+    if (last && Math.abs(p.x - last.x) > 0.5) for (const e of [w, sh]) e.classList.toggle('left', p.x < last.x);
+    if (!last) for (const e of [w, sh]) { e.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => e.style.transition = '')); } // first placement: no glide in from the corner
     w.style.transform = `translate(${p.x}px, ${p.y}px)`;
+    sh.style.transform = `translate(${p.x + (sh.classList.contains('left') ? 26 : -26)}px, ${p.y}px)`;
     this.walkerAt = { x: p.x, y: p.y };
     const past = key => { const h = this.trail.heads.find(h => h.key === key); return p.y >= h.y + h.el.offsetHeight / 2; };
-    w.classList.toggle('worm', past('immortality')); // god and worm, p. 46
-    w.classList.toggle('gone', past('religions'));
-    w.classList.add('moving'); clearTimeout(this.stillT);
-    this.stillT = setTimeout(() => w.classList.remove('moving'), 450);
+    const end = this.farthest >= this.trail.endY; // at the end of the path you are human again
+    w.classList.toggle('worm', past('immortality') && !end); // god and worm, p. 46
+    w.classList.toggle('gone', past('religions') && !end);
+    for (const e of [w, sh]) e.classList.add('moving');
+    clearTimeout(this.stillT);
+    this.stillT = setTimeout(() => { w.classList.remove('moving'); sh.classList.remove('moving'); }, 450);
+  },
+  chop() { // three blows and the tree falls across the break, the bees' nest with it
+    const g = this.trail.gate, tree = this.trail.land.querySelector('#tree');
+    if (g.open) return;
+    if (++g.chops < 3) { tree.classList.remove('shake'); void tree.offsetWidth; tree.classList.add('shake'); return; }
+    g.open = true; S.n.felled++;
+    tree.classList.add('felled'); tree.disabled = true;
+    tree.style.transform = `translateY(10px) rotate(${g.dir * 90}deg)`;
+    const c = center(tree), until = Date.now() + 3000; // the first thing the shut eyes open to
+    for (const w of S.watchers) { if (w.shut) { w.shut = false; w.el.classList.remove('shut'); } w.look = { x: c.x, y: c.y, until }; }
+    S.nextAt = Math.min(S.nextAt, Date.now() + 1500);
+    this.trail.land.classList.remove('gated'); this.trail.land.style.height = this.trail.fullH + 'px';
   },
   enter(key) {
     this.zone = key;
@@ -658,8 +765,14 @@ const J = {
     if (key === 'hope') this.trail.land.classList.add('past-fades');
     S.nextAt = Math.min(S.nextAt, Date.now() + 2000);
   },
+  end() { // human again: your pointer is your own, and the eyes close one by one (not the kept, nor the one that stayed)
+    this.ended = true;
+    if (this.me) { this.me.remove(); this.me = null; document.body.classList.remove('me-eye'); }
+    S.watchers.filter(w => w.chosenUntil !== Infinity)
+      .forEach((w, i) => setTimeout(() => { if (!w.gone) { drop(w); close(w); } }, 700 * (i + 1)));
+  },
   becomeEye() { // from earth creatureliness on, you are one of the watchers
-    if (this.me) return;
+    if (this.me || this.ended) return;
     const m = document.createElement('div');
     m.id = 'me'; m.innerHTML = eyeSVG('ground');
     m.style.left = S.mx + 'px'; m.style.top = S.my + 'px';
@@ -676,7 +789,7 @@ const J = {
     const row = (num, text) => `<div><dt>${num}</dt><dd>${text}</dd></div>`;
     const times = k => (k === 1 ? 'time' : 'times');
     this.show(`${this.steps(3)}<section class="threshold"><h1>Returning to domestic life</h1><dl class="record">
-      ${row(n.seen, 'came to watch')}${row(n.came, 'came to you')}${row(n.stayed, 'stayed with you to the end')}
+      ${row(n.felled, 'tree you cut down, and the bees’ nest in it')}${row(n.seen, 'came to watch')}${row(n.came, 'came to you')}${row(n.stayed, 'stayed with you to the end')}
       ${row(n.buried, 'returned to the ground')}${row(n.pointed, 'you pointed at')}
       ${row(n.kept, 'you kept')}${row(n.released, 'you caught and released')}
       ${row(n.taken, times(n.taken) + ' you took words')}${row(n.offered, times(n.offered) + ' you gave to the fire')}</dl>
@@ -709,23 +822,36 @@ function renderState() {
 
 // ---------- the source page ----------
 const srcDlg = document.getElementById('src');
-function showSource(n) {
-  const img = srcDlg.querySelector('img'), hl = srcDlg.querySelector('.hl'), [x, y, w, h] = n.box;
-  Object.assign(hl.style, { left: x + '%', top: y + '%', width: w + '%', height: h + '%' });
-  srcDlg.querySelector('.q').textContent = n.text;
-  srcDlg.querySelector('.where').textContent = `CPB ${n.ref} — ${n.src.replace('.jpg', '')}`;
-  img.onload = () => { const s = srcDlg.querySelector('.page-scroll'); s.scrollTop = hl.offsetTop + hl.offsetHeight / 2 - s.clientHeight / 2; };
-  img.src = '../Clean_CPB/' + n.src;
-  srcDlg.showModal(); // Escape closes it natively
+// every page number is a button that opens that page plain: "loose sheet a" is CPB-56a_loose, 9 is CPB-09
+const pageLinks = ref => ref.replace(/loose sheet [ab]|\d+/g, pg => `<button type="button" class="pg" data-pg="${pg}">${pg}</button>`);
+function openPage(pg) {
+  showPage(pg.startsWith('loose') ? `CPB-56${pg.slice(-1)}_loose.jpg` : `CPB-${pg.padStart(2, '0')}.jpg`, /^\d/.test(pg) ? 'p. ' + pg : pg);
 }
+function showPage(file, ref, n) { // n: the note to highlight; without one, the whole page
+  const img = srcDlg.querySelector('img'), hl = srcDlg.querySelector('.hl');
+  hl.hidden = !n;
+  if (n) { const [x, y, w, h] = n.box; Object.assign(hl.style, { left: x + '%', top: y + '%', width: w + '%', height: h + '%' }); }
+  srcDlg.querySelector('.q').textContent = n ? n.text : '';
+  srcDlg.querySelector('.where').innerHTML = `CPB ${pageLinks(ref)} — ${file.replace('.jpg', '')}`;
+  img.onload = () => { const s = srcDlg.querySelector('.page-scroll'); s.scrollTop = n ? hl.offsetTop + hl.offsetHeight / 2 - s.clientHeight / 2 : 0; };
+  img.src = '../Web_CPB/' + file.replace('.jpg', '.webp');
+  if (!srcDlg.open) srcDlg.showModal(); // Escape closes it natively
+}
+const showSource = n => showPage(n.src, n.ref, n);
 function openSource(e) {
+  const pg = e.target.closest('.pg');
+  if (pg) return openPage(pg.dataset.pg);
   const p = e.target.closest('.story[data-i]');
   if (!p || String(getSelection()).trim()) return; // a drag-selection is for the fire, not for opening
   showSource(NOTES[p.dataset.i]);
 }
 J.stage.addEventListener('click', openSource);
-J.stage.addEventListener('keydown', e => { if (e.key === 'Enter') openSource(e); });
-srcDlg.addEventListener('click', e => { if (e.target === srcDlg || e.target.closest('.x')) srcDlg.close(); }); // a click on the backdrop lands on the dialog itself
+J.stage.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.story')) openSource(e); }); // buttons click on Enter themselves
+srcDlg.addEventListener('click', e => {
+  const pg = e.target.closest('.pg');
+  if (pg) openPage(pg.dataset.pg);
+  else if (e.target === srcDlg || e.target.closest('.x')) srcDlg.close();
+}); // a click on the backdrop lands on the dialog itself
 srcDlg.addEventListener('close', () => srcDlg.querySelector('img').removeAttribute('src'));
 
 // ---------- boot ----------

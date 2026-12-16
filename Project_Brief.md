@@ -1,4 +1,4 @@
-# Project Brief — Nat Wang
+# Project Brief
 
 <!-- DRAFT. Anything marked ✎ is a suggestion from Claude, not my words yet: pick, rewrite or delete it. -->
 
