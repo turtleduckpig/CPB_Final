@@ -1,9 +1,3 @@
-# Source photos (158 MB)
-Raw_CPB/
-
-# Cleaned page images (86 MB); manifest.csv stays tracked
-Clean_CPB/*.jpg
-
 # Python
 __pycache__/
 *.pyc
