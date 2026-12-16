@@ -89,6 +89,26 @@ body.field { background:linear-gradient(#dfe3d6 0%, #ebe3cc 30%, #d9c9a3 100%) f
 .zonehead { position:absolute; left:50%; transform:translateX(-50%); z-index:2; width:max-content; text-align:center;
   background:rgba(243,236,220,.95); border:1.5px solid var(--ink); padding:10px 18px; opacity:.4; transition:opacity 1.4s; }
 .zonehead.reached { opacity:1; }
+
+/* the walker: a person on the road of dominion, a worm among the immortality vehicles, gone by religions */
+#walker { position:absolute; left:0; top:0; z-index:3; pointer-events:none; transition:transform .4s ease-out, opacity 1.6s; }
+#walker svg { position:absolute; overflow:visible; filter:drop-shadow(0 0 1.5px var(--paper)) drop-shadow(0 0 1.5px var(--paper)); fill:none; stroke-linecap:round; stroke-linejoin:round; transition:opacity 1.2s; }
+#walker .person { left:-13px; top:-44px; width:26px; height:44px; stroke:#3d3a34; stroke-width:2; }
+#walker .person .head { fill:#3d3a34; }
+#walker .worm { left:-23px; top:-12px; width:46px; height:16px; stroke:#9a6a55; stroke-width:4.5; opacity:0; }
+#walker .worm .eye { fill:#3d2a20; stroke:none; }
+#walker.worm .person { opacity:0; }
+#walker.worm .worm { opacity:1; }
+#walker.gone { opacity:0; }
+#walker.left .person, #walker.left .worm { scale:-1 1; }
+#walker .limb { transform-box:view-box; transform-origin:10px 20px; }
+#walker .arm { transform-origin:10px 12px; }
+#walker.moving .a { animation:stride .45s ease-in-out infinite alternate; }
+#walker.moving .b { animation:stride .45s ease-in-out infinite alternate-reverse; }
+#walker.moving .worm { animation:crawl .5s ease-in-out infinite; }
+@keyframes stride { from { rotate:-22deg; } to { rotate:22deg; } }
+@keyframes crawl { 50% { transform:scaleX(.78); } }
+@media (prefers-reduced-motion:reduce) { #walker * { animation:none !important; } }
 .zonehead h3 { margin:0; font-weight:normal; font-size:19px; }
 .zonehead p { margin:.35em 0 0; font-size:13px; color:var(--muted); }
 .stop { fill:#efe6cf; stroke:#a89878; stroke-width:1.5; transition:fill .8s, stroke .8s; }
@@ -284,7 +304,7 @@ const NOTES = [
 // ---------- shared state ----------
 const POINT_MS = 450;    // resting the cursor this long on a watcher = pointing
 const KEEP_MS = 900;     // holding the mouse down this long = keeping it
-const CAP = 30;
+const CAP = 18;          // most eyes on screen at once; awe starts at 14
 const BASE_DELAY = 4000; // ms between arrivals at full trust
 const KINDS = { animal: 3, hill: 2, river: 2, ground: 2 };
 const S = { t0: Date.now(), watchers: [], trust: 1, mx: -999, my: -999, lastStir: Date.now(), nextAt: 0,
@@ -413,7 +433,7 @@ function spawn(chosen) {
 function arrivals() {
   const now = Date.now();
   if (document.hidden || J.phase !== 2) return;
-  if (S.watchers.length >= CAP || now < S.nextAt) return;
+  if (S.watchers.length + document.querySelectorAll('.watcher.kept').length >= CAP || now < S.nextAt) return; // kept eyes stay on screen, so they count
   if (S.trust < 0.2 && !S.chosenNext) { S.nextAt = now + 2000; return; } // the land goes quiet
   const chosen = S.chosenNext;
   const w = spawn(chosen);
@@ -517,6 +537,12 @@ const J = {
     document.body.classList.add('field');
     const notes = ZONES.flatMap(z => NOTES.filter(n => n.zone === z.key));
     this.show(`${this.steps(2)}<div class="land"><svg class="trail" aria-hidden="true"></svg>
+      <div id="walker" aria-hidden="true">
+        <svg class="person" viewBox="0 0 20 34"><circle class="head" cx="10" cy="4.5" r="3.6"/><path d="M10 9 V20"/>
+          <path class="limb arm a" d="M10 12 L5 18"/><path class="limb arm b" d="M10 12 L15 18"/>
+          <path class="limb a" d="M10 20 L6 33"/><path class="limb b" d="M10 20 L14 33"/></svg>
+        <svg class="worm" viewBox="0 0 36 12"><path d="M3 8 Q8 2 13 8 T23 8 T32 7"/><circle class="eye" cx="31.5" cy="6.2" r="1"/></svg>
+      </div>
       <h2 class="theme">humans’ place in the world / “nature”</h2>
       ${ZONES.map(z => `<div class="zonehead" data-zone="${z.key}"><h3>${z.label}</h3><p>pages ${z.pages}</p></div>`).join('')}
       ${notes.map(n => `<p class="story ${n.mine ? 'mine' : ''}" data-zone="${n.zone}"${n.bend ? ' data-bend' : ''}${n.src ? ` data-i="${NOTES.indexOf(n)}" tabindex="0" title="See it on the handwritten page"` : ''}>${n.text} <span class="ref">(${n.ref})</span></p>`).join('')}
@@ -578,6 +604,7 @@ const J = {
       Object.assign(z, { el, L, samples });
     }
     this.trail = { land, zones, heads, endY };
+    this.walkerAt = null;
 
     const home = land.querySelector('#home');
     home.style.left = mid + 'px'; home.style.top = (endY + 30) + 'px';
@@ -589,11 +616,14 @@ const J = {
     const t = this.trail, top = t.land.getBoundingClientRect().top;
     // you have walked as far as 60% down the window; walking back up doesn't un-walk it
     this.farthest = Math.max(this.farthest, innerHeight * 0.6 - top);
+    let tip = null;
     for (const z of t.zones) { // every stretch's path only ever heads down the page, so its samples are in order
       let len = 0;
       for (const [s, y] of z.samples) { if (y <= this.farthest) len = s; else break; }
       z.el.style.strokeDashoffset = z.L - len;
+      if (len > 0 || !tip) tip = z.el.getPointAtLength(len);
     }
+    this.moveWalker(tip);
     for (const p of t.land.querySelectorAll('.story')) p.classList.toggle('reached', +p.dataset.y <= this.farthest);
     for (const c of t.land.querySelectorAll('.stop')) c.classList.toggle('reached', +c.getAttribute('cy') <= this.farthest);
     for (const h of t.heads) h.el.classList.toggle('reached', h.y <= this.farthest);
@@ -603,6 +633,19 @@ const J = {
     let zone = ZONES[0].key;
     for (const h of t.heads) if (h.y <= here) zone = h.key;
     if (zone !== this.zone) this.enter(zone);
+  },
+  moveWalker(p) { // stands at the tip of the walked path
+    const w = this.trail.land.querySelector('#walker'), last = this.walkerAt;
+    if (last && Math.hypot(p.x - last.x, p.y - last.y) < 0.5) return;
+    if (last && Math.abs(p.x - last.x) > 0.5) w.classList.toggle('left', p.x < last.x);
+    if (!last) { w.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => w.style.transition = '')); } // first placement: no glide in from the corner
+    w.style.transform = `translate(${p.x}px, ${p.y}px)`;
+    this.walkerAt = { x: p.x, y: p.y };
+    const past = key => { const h = this.trail.heads.find(h => h.key === key); return p.y >= h.y + h.el.offsetHeight / 2; };
+    w.classList.toggle('worm', past('immortality')); // god and worm, p. 46
+    w.classList.toggle('gone', past('religions'));
+    w.classList.add('moving'); clearTimeout(this.stillT);
+    this.stillT = setTimeout(() => w.classList.remove('moving'), 450);
   },
   enter(key) {
     this.zone = key;

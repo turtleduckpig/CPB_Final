@@ -1,5 +1,10 @@
 # CLAUDE.md
 
+I'm making a final project for RLGN 206, Religion and Ecology, from my commonplace book (CPB).
+[Project_Brief.md](Project_Brief.md) says what I'm working on and how I want to work with you: follow its latest version.
+Read the session log, once it exists, before we begin.
+If you can't read my handwriting, say so and ask me. Don't guess.
+
 ## Commits
 
 - The commit message is ONE sentence, ideally 5-10 words.
