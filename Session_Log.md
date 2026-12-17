@@ -81,5 +81,34 @@
 
 **What I decided**
 - I questioned whether AI wasn't allowed to write the brief. It had been overcautious: the guide says the brief should sound like me, not that AI can't help. I decided to rewrite the brief myself.
+- I asked whether the brief is a deliverable or mainly a way to guide the AI. [what I concluded]
 
-**Next time:** record the video and submit.
+**Next time:** keep building.
+
+## Dec 16, 3:57 – 6:46 PM: Our Place
+
+**What we did**
+- Put a demo on GitHub Pages. The page images didn't load because Pages doesn't serve Git LFS files. Made compressed WebP copies in `Web_CPB/` instead.
+- Exported every AI conversation into `LLM_Conversations.md` to hand in.
+- Renamed the piece **Our Place**, and made every page number clickable to open that page.
+- Added a tree with a bees' nest at "land has use value" (p. 14). The path breaks off, and you can't go on until you cut the tree down to bridge the gap.
+- Added a sheep that joins you after you give words to the fire. You become human again at the end of the path.
+- Asked what could be better about the eyes. I picked A (each eye belongs to a place along the path, not to the screen), plus keeping them off the words, having them open when the tree falls, and having them close when you reach the end.
+- Fixed eyes that looked frozen: shut eyes are now drawn as a closed lid with lashes.
+
+**What I decided**
+- The tree, the bees, the sheep and becoming human again were my ideas. [why destroying something has to be the price of moving on]
+- I left the conversations about renaming myself out of the export. [why]
+- The eyes belong to the land, not the screen. This answers my open question about spirits vs. software. [how]
+
+**Choices the AI made for me** (to keep or change)
+- Three clicks to cut the tree down, and the wording "The path breaks off here. A tree stands at the side."
+- The sheep keeps walking on its own after I become a worm and disappear.
+- Eyes I keep, and the one that stays after an offering, travel with me instead of staying in place.
+- The eyes on the dominion road arrive shut.
+
+**Still open**
+- The end record doesn't mention the sheep.
+- The repo moved to `turtleduckpig/CPB_Final`; my local copy still points at the old address.
+
+**Next time:** rewrite the brief, record the video, submit.

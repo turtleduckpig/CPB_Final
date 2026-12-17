@@ -15,7 +15,7 @@ It gave me eleven ideas and leaned toward one. I picked The Watchful Page instea
 There were three versions at first. I cut the Ledger because [why], and kept Walking Out.
 
 **5. Making it mine** (show the walk, the five stretches, the source-page modal, the worm)
-I made my own index the map. Every note opens my handwriting. The person who becomes a worm was my idea: [what it means].
+I made my own index the map and called it Our Place. Every note opens my handwriting. The person who becomes a worm, the tree you have to cut down, and the sheep were my ideas: [what they mean].
 
 **6. Catching the machine** (show the campfire)
 I asked: why is there a campfire? It was the AI's idea. [kept or cut, and why]
